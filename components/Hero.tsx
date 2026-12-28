@@ -32,6 +32,7 @@ export default function Hero({parts}:{parts:Part[]}) {
     <p>{item.body}</p>
     <div className="heroBtns">
      <Link className="pill gold" href="/kham-pha"><Box size={22} strokeWidth={1.6}/>Khám phá 3D</Link>
+     <Link className="pill storyPill" href="/lich-su">Câu chuyện <ArrowRight size={18}/></Link>
      <Link className="subtleLink" href={item.href}>{item.cta}<ArrowRight size={18}/></Link>
     </div>
    </div>
