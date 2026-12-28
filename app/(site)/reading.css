@@ -1,4 +1,4 @@
-.innerPage{padding-block:clamp(45px,5.7vw,90px) clamp(75px,8vw,125px);min-height:68svh}
+﻿.innerPage{padding-block:clamp(45px,5.7vw,90px) clamp(75px,8vw,125px);min-height:68svh}
 .introHead{max-width:900px;margin-bottom:48px}.introHead p{max-width:660px}
 .filters,.assist,.contacts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .filters{margin-bottom:28px}
@@ -29,7 +29,7 @@
 .scienceText h2{font-size:clamp(32px,3vw,46px);line-height:1.12;margin:10px 0 17px;font-weight:600}
 .scienceText section>div:not(.actionRow){padding-bottom:28px;margin-bottom:30px;border-bottom:1px solid #1a36222b}
 .contacts{font-weight:500;gap:24px}
-.timeline{border-top:1px solid #15382527}.historyEvent{display:grid;grid-template-columns:220px 1fr;gap:8%;padding:42px 0;border-bottom:1px solid #15382527}.historyYear{font:600 25px var(--serif);color:#98652b}.historyEvent span,.ingredientCard small{color:#98652b;font-size:12px;letter-spacing:.15em}.historyEvent h2,.ingredientCard h2,.storyCard h2{font:600 clamp(30px,3vw,52px)/1.1 var(--serif);margin:8px 0 14px}.historyEvent p,.ingredientCard p,.storyCard p{max-width:700px}.storyCard{margin-top:70px;padding:48px;background:#e9eee2}.ingredientGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.ingredientCard{padding:32px;background:#eef0e4;border:1px solid #1538251c}.ingredientCard b{font:500 21px var(--serif);color:#805520}.notice{margin-top:35px;padding:22px 26px;border-left:3px solid #b68a42;background:#fff4d8;color:#5e553e;line-height:1.7}
+.timeline{border-top:1px solid #15382527}.historyEvent{display:grid;grid-template-columns:220px 1fr;gap:8%;align-items:start;padding:42px 0;border-bottom:1px solid #15382527}.historyYear{align-self:start;font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.1;color:#98652b;font-variant-numeric:lining-nums}.historyEvent span,.ingredientCard small{color:#98652b;font-size:12px;letter-spacing:.15em}.historyEvent h2,.ingredientCard h2,.storyCard h2{font:600 clamp(30px,3vw,52px)/1.1 var(--serif);margin:8px 0 14px}.historyEvent p,.ingredientCard p,.storyCard p{max-width:700px}.storyCard{margin-top:70px;padding:48px;background:#e9eee2}.ingredientGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.ingredientCard{padding:32px;background:#eef0e4;border:1px solid #1538251c}.ingredientCard b{font:500 21px/1.2 var(--serif);color:#805520}.notice{margin-top:35px;padding:22px 26px;border-left:3px solid #b68a42;background:#fff4d8;color:#5e553e;line-height:1.7}
 @media(max-width:800px){
 .historyEvent{grid-template-columns:1fr;gap:10px}.ingredientGrid{grid-template-columns:1fr}.storyCard{padding:28px}
 .productInfo,.scienceText{grid-template-columns:1fr;gap:32px}.scienceText>div{position:static}.introHead{margin-bottom:28px}
@@ -38,3 +38,4 @@
 .filters{gap:8px}.filters a{font-size:13px;padding:10px 15px}
 .actionRow{gap:18px}.sourceNote{overflow-wrap:anywhere}
 }
+
