@@ -28,6 +28,7 @@ export default async function Page(){
    <p>Từ kinh nghiệm bồi bổ trong dân gian đến nghiên cứu về saponin, mỗi kết quả cho ta biết điều gì và còn những giới hạn nào?</p>
    <More href="/cong-dung">Xem bằng chứng khoa học</More>
   </div></section>
+  <section className="contained chapter"><Flag>Câu chuyện</Flag><div className="topic"><h2>Hành trình hơn <em>50 năm</em></h2><More href="/lich-su">Đọc lịch sử phát hiện</More></div></section>
   <section className="contained chapter"><Flag>Sản phẩm</Flag><div className="topic"><h2>Các dạng sâm</h2><More href="/san-pham">Xem tất cả</More></div><Products items={data.products.slice(0,2)}/></section>
   <section className="contained chapter withLine"><Flag>Kiến thức</Flag><div className="topic"><h2>Sổ tay thực vật</h2><More href="/kien-thuc">Tất cả bài viết</More></div><Articles items={data.articles.slice(0,3)}/><Share/></section>
  </main>

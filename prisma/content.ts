@@ -1,6 +1,31 @@
 export const botany = 'https://vista.gov.vn/vi/news/cac-linh-vuc-khoa-hoc-va-cong-nghe/khai-thac-va-phat-trien-nguon-gen-sam-ngoc-linh-panax-vietnamensis-ha-et-grushv-570.html'
 export const cells = 'https://pubmed.ncbi.nlm.nih.gov/26256699/'
 export const mice = 'https://pubmed.ncbi.nlm.nih.gov/28413325/'
+export const historySources = {
+  discovery: 'https://cttdt.danangportal.gov.vn/vi/w/lich-su-phat-hien-cay-sam-ngoc-linh',
+  science: 'https://vkist.gov.vn/vi/ctype-service_news/sam-viet-nam--panax-vietnamensis-ha-grushv--cay-thuoc-quy-cua-viet-nam-103.htm',
+  market: 'https://www.dms.gov.vn/vi/web/guest/tin-chi-tiet/-/chi-tiet/sam-ngoc-linh-tu-bau-vat-dai-ngan-den-khat-vong-xay-dung-thuong-hieu-duoc-lieu-viet-nam-102089-1.html',
+  taxonomy: 'https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:906793-1/general-information',
+}
+export const historyEvents = [
+  { year: 'Trước 1973', title: 'Cây thuốc được người bản địa gìn giữ', text: 'Người Xơ Đăng đã biết đến cây thuốc bản địa trong đời sống và những chuyến đi rừng. Tri thức ấy là phần mở đầu của câu chuyện sâm Việt Nam.', source: historySources.discovery },
+  { year: '19.03.1973', title: 'Phát hiện trong rừng Ngọc Linh', text: 'Đoàn điều tra dược liệu do dược sĩ Đào Kim Long dẫn đầu phát hiện những cây sâm ở độ cao khoảng 1.800 mét trên núi Ngọc Linh.', source: historySources.discovery },
+  { year: '1978', title: 'Nghiên cứu có hệ thống', text: 'Các chương trình nghiên cứu bắt đầu quan tâm đến hình thái, sinh thái, trồng trọt, hóa học và dược lý của loài sâm mới.', source: historySources.science },
+  { year: '1985', title: 'Có tên trong khoa học', text: 'Loài được công bố với tên khoa học Panax vietnamensis Ha et Grushv., khẳng định vị trí riêng trong chi Panax.', source: historySources.taxonomy },
+  { year: 'Hôm nay', title: 'Bảo tồn để phát triển', text: 'Câu chuyện hiện đại gắn việc gây trồng và chế biến với bảo tồn rừng, minh bạch nguồn gốc và sinh kế của cộng đồng vùng núi.', source: historySources.market },
+]
+export const ingredients = [
+  { name: 'Saponin', group: 'Nhóm hợp chất tự nhiên', body: 'Là nhóm thành phần được quan tâm trong các nghiên cứu về sâm Ngọc Linh, đặc biệt ở thân rễ và rễ.', level: 'Phân tích dược liệu', source: botany },
+  { name: 'Majonoside R2', group: 'Saponin ocotillol', body: 'Một chất đánh dấu thường được phân tích trong thân rễ. Một hàm lượng riêng lẻ không đủ để dự đoán hiệu quả cho người dùng.', level: 'Phân tích và tiền lâm sàng', source: 'https://pubmed.ncbi.nlm.nih.gov/8293525/' },
+  { name: 'Ginsenoside Rg1 và Rb1', group: 'Saponin dammarane', body: 'Được ghi nhận trong các phân tích mẫu sâm. Dữ liệu cần được đọc cùng nguồn mẫu và phương pháp phân tích.', level: 'Phân tích dược liệu', source: botany },
+  { name: 'Giá trị dinh dưỡng', group: 'Cách nhìn an toàn', body: 'Sản phẩm từ sâm có thể khác nhau theo bộ phận, tuổi cây, độ ẩm và cách chế biến. Website không tự công bố bảng dinh dưỡng khi chưa có phiếu kiểm nghiệm.', level: 'Cần kiểm nghiệm theo lô', source: botany },
+]
+export const sampleProducts = [
+  ['Trà lá sâm Ngọc Linh','tra-la-sam','Trà mẫu từ lá sâm, dùng để giới thiệu nhóm sản phẩm tiện dụng.','/images/fresh.webp','Trà và đồ uống'],
+  ['Sâm Ngọc Linh ngâm mật ong','sam-mat-ong','Mẫu kết hợp lát sâm và mật ong. Thành phần, tỷ lệ và cảnh báo cần được duyệt trước khi mở bán.','/images/hero.webp','Sản phẩm chế biến'],
+  ['Cao sâm Ngọc Linh','cao-sam','Mẫu sản phẩm cô đặc từ nguyên liệu sâm, cần công bố quy cách và phiếu kiểm nghiệm riêng.','/images/root.webp','Sản phẩm chế biến'],
+  ['Hộp quà sâm Ngọc Linh','hop-qua-sam','Mẫu hộp quà gồm sản phẩm nguyên liệu và tài liệu truy xuất nguồn gốc.','/images/dried.webp','Quà tặng'],
+].map(([name,slug,description,image,category])=>({name,slug,description,image,category}))
 
 export const parts = [
   {

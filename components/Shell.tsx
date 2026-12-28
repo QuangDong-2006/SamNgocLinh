@@ -8,7 +8,7 @@ import type {Settings} from '@/lib/types'
 import Mark from './Mark'
 import Chat from './Chat'
 
-const nav=[['Trang chủ','/'],['Khám phá 3D','/kham-pha'],['Công dụng','/cong-dung'],['Sản phẩm','/san-pham'],['Kiến thức','/kien-thuc']]
+const nav=[['Trang chủ','/'],['Khám phá 3D','/kham-pha'],['Công dụng','/cong-dung'],['Thành phần','/thanh-phan'],['Sản phẩm','/san-pham'],['Kiến thức','/kien-thuc']]
 export default function Shell({settings,aiEnabled,children}:{settings:Settings;aiEnabled:boolean;children:React.ReactNode}){
  const path=usePathname()
  const [scroll,setScroll]=useState(false),[open,setOpen]=useState(false)
