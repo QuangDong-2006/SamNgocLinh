@@ -18,12 +18,18 @@ export async function registerMedia(app: FastifyInstance, requireAdmin:preHandle
     if(!info||!['jpeg','png','webp','avif','heif'].includes(info.format))fail(400,'Chọn ảnh JPG, PNG, WebP hoặc AVIF hợp lệ.')
     const body=await image.rotate().resize(1800,1800,{fit:'inside',withoutEnlargement:true}).webp({quality:88}).toBuffer()
     const name=randomUUID()+'.webp'
+    if(process.env.BLOB_READ_WRITE_TOKEN){
+      const {put}=await import('@vercel/blob')
+      const {url}=await put('images/'+name,body,{access:'public',contentType:'image/webp'})
+      return {url}
+    }
     if(process.env.AWS_S3_BUCKET && process.env.CDN_ORIGIN) {
       const {S3Client,PutObjectCommand}=await import('@aws-sdk/client-s3')
       const Key='images/'+name
       await new S3Client({}).send(new PutObjectCommand({Bucket:process.env.AWS_S3_BUCKET,Key,ContentType:'image/webp',Body:body}))
       return {url:new URL(Key, process.env.CDN_ORIGIN).href}
     }
+    if(process.env.RENDER)fail(503,'Cần cấu hình bộ lưu trữ ảnh trước khi tải lên.')
     await mkdir(dir,{recursive:true})
     await writeFile(path.join(dir,name),body,{flag:'wx'})
     return {url:'/api/v1/media/'+name}

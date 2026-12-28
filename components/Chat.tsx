@@ -4,6 +4,7 @@ import {MessageCircleMore,X,SendHorizontal,Headphones,Phone,Leaf,Check} from 'lu
 import {chatApi} from '@/lib/visitor'
 import type {Conversation,Settings} from '@/lib/types'
 import './chat.css'
+import {subscribe} from '@/lib/realtime'
 
 function RichText({text}:{text:string}){
  return <>{text.split(/(https?:\/\/[^\s]+)/g).map((part,i)=>/^https?:\/\//.test(part)?<a href={part} target="_blank" key={i} rel="noreferrer">Nguồn · {part.split('/')[2]}</a>:part)}</>
@@ -28,7 +29,7 @@ export default function Chat({settings,aiEnabled}:{settings:Settings,aiEnabled:b
  },[])
  useEffect(()=>{
    if(!open)return
-   let live=true, ws:WebSocket|undefined,seq=0
+   let live=true,seq=0
    async function reload(){
     const n=++seq
     try{
@@ -38,13 +39,9 @@ export default function Chat({settings,aiEnabled}:{settings:Settings,aiEnabled:b
     }catch{if(live)setError('Đang kết nối lại…')}
    }
    reload()
-   if(thread?.id){
-    const url=process.env.NEXT_PUBLIC_WS_URL||((location.protocol==='https:'?'wss://':'ws://')+location.hostname+(location.port==='3000'?':4000':'')+'/ws')
-    ws=new WebSocket(url+'?role=guest')
-    ws.onmessage=reload
-   }
+   const unsubscribe=thread?.id?subscribe('guest',reload):undefined
    const id=setInterval(reload,5000)
-   return ()=>{live=false;clearInterval(id);ws?.close()}
+   return ()=>{live=false;clearInterval(id);unsubscribe?.()}
  },[open,thread?.id])
  useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[open,thread?.messages.length,profile,busy,status,thread?.showZalo])
  async function action(path:string,body:object={}){

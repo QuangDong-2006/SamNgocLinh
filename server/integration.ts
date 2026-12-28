@@ -50,8 +50,20 @@ async function verify() {
       await admin('/admin/categories/' + category.id, undefined, 200, 'DELETE')
       const { id } = await guest('/chat/start', {})
       assert.equal((await guest('/chat/start', {})).id, id)
-      const visitorWS = await app.injectWS('/ws?role=guest', { headers: { cookie: 'snl_guest=' + visitorJar.snl_guest } })
-      const advisorWS = await app.injectWS('/ws?role=staff', { headers: { cookie: 'snl_staff=' + advisorJar.snl_staff } })
+      await other('/socket-ticket', { role:'guest' }, 401)
+      await guest('/socket-ticket', { role:'staff' }, 401)
+      const guestTicket = await guest('/socket-ticket', { role:'guest' })
+      const staffTicket = await advisor('/socket-ticket', { role:'staff' })
+      const visitorWS = await app.injectWS('/ws?ticket=1')
+      const advisorWS = await app.injectWS('/ws?ticket=1')
+      const ready = Promise.all([visitorWS,advisorWS].map(ws=>new Promise(resolve=>ws.once('message',resolve))))
+      visitorWS.send(guestTicket.ticket)
+      advisorWS.send(staffTicket.ticket)
+      await ready
+      const replay = await app.injectWS('/ws?ticket=1')
+      const closed = new Promise(resolve=>replay.once('close',resolve))
+      replay.send(guestTicket.ticket)
+      assert.equal(await closed,1008)
       let visitorEvents = 0, staffEvents = 0
       visitorWS.on('message', packet => {
         assert.deepEqual(JSON.parse(packet.toString()), { type: 'refresh' })

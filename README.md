@@ -43,6 +43,8 @@ Khi `OPENAI_API_KEY` trống, chatbot dùng câu trả lời dự phòng đã đ
 
 ## Triển khai công khai
 
+Xem [hướng dẫn Vercel + Render + Neon](DEPLOY.md) để cấu hình phiên bản trực tuyến.
+
 - Dùng Node.js LTS cho API và Next.js.
 - Dùng PostgreSQL quản lý tập trung, không dùng tệp SQLite.
 - Đặt ảnh và GLB lên S3 hoặc bộ lưu trữ tương thích, phân phối qua CDN.

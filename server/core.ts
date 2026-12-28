@@ -1,14 +1,14 @@
 import { PrismaClient, type Role } from '@prisma/client'
 import type { FastifyInstance, FastifyRequest } from 'fastify'
 import type { WebSocket } from 'ws'
-import { ZodError } from 'zod'
-import { digestToken } from './security'
+import { z, ZodError } from 'zod'
+import { createToken, digestToken } from './security'
 
 export const db = new PrismaClient()
 export const api = '/api/v1'
 export const guestCookie = 'snl_guest'
 export const staffCookie = 'snl_staff'
-export const site = process.env.WEB_ORIGIN || 'http://127.0.0.1:3000'
+export const site = new URL(process.env.WEB_ORIGIN || 'http://127.0.0.1:3000').origin
 export const cookieOpts = { httpOnly: true, path: '/', sameSite: 'lax' as const, secure: site.startsWith('https://') }
 export const publicUser = { id: true, name: true, email: true, online: true, role: true } as const
 type Staff = { id: string, name: string, email: string, online: boolean, role: Role }
@@ -47,7 +47,8 @@ export function getGuest(req: FastifyRequest) {
   return raw ? digestToken(raw) : null
 }
 
-const sockets = new Map<WebSocket, { role: 'staff' | 'guest', id: string, tokenHash?: string }>()
+type Owner = { role: 'staff' | 'guest', id: string, tokenHash?: string }
+const sockets = new Map<WebSocket, Owner>()
 
 /** Send no conversation content. Every read is separately authorized over HTTP. */
 export function notify(guestHash?: string) {
@@ -65,6 +66,8 @@ export function endStaffSockets(userId: string, tokenHash?: string) {
 }
 
 export function registerCore(app: FastifyInstance) {
+  // One Render instance. Only a short-lived handle crosses the WebSocket origin.
+  const tickets = new Map<string, { owner: Owner, expires: number }>()
   const allowed = new Set([site])
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(site)) {
     allowed.add(site.replace('127.0.0.1', 'localhost'))
@@ -72,6 +75,7 @@ export function registerCore(app: FastifyInstance) {
   }
   const counts = new Map<string, { attempts: number, reset: number }>()
   const timer = setInterval(() => {
+    for (const [key, ticket] of tickets) if (ticket.expires <= Date.now()) tickets.delete(key)
     for (const [key, row] of counts) if (Date.now() > row.reset) counts.delete(key)
     void db.session.deleteMany({ where: { expiresAt: { lte: new Date() } } }).catch(() => {})
   }, 60_000)
@@ -118,9 +122,38 @@ export function registerCore(app: FastifyInstance) {
     req.log.error({ code: issue.code, name: issue.name }, 'Lỗi xử lý yêu cầu')
     return reply.code(500).send({ error: 'Máy chủ đang gặp sự cố. Xin thử lại sau.' })
   })
+  app.post(api + '/socket-ticket', async req => {
+    const role = z.object({ role: z.enum(['guest','staff']) }).parse(req.body).role
+    let owner: Owner
+    if (role === 'staff') {
+      await requireStaff(req)
+      owner = {role,id:req.staff.id,tokenHash:digestToken(req.cookies[staffCookie]!)}
+    } else {
+      const id = getGuest(req)
+      if (!id || !await db.conversation.findUnique({where:{guestHash:id},select:{id:true}})) fail(401,'Chưa có hội thoại.')
+      owner = {role,id}
+    }
+    const ticket = createToken()
+    tickets.set(ticket,{owner, expires:Date.now()+30000})
+    return {ticket}
+  })
   app.get('/ws', { websocket: true }, (ws, req) => {
     ws.on('error', () => sockets.delete(ws))
     ws.on('close', () => sockets.delete(ws))
+    if ((req.query as { ticket?: string }).ticket === '1') {
+      const timeout = setTimeout(()=>ws.close(1008),10000)
+      ws.once('close',()=>clearTimeout(timeout))
+      ws.once('message', packet=>{
+        clearTimeout(timeout)
+        const key = packet.toString()
+        const ticket = tickets.get(key)
+        tickets.delete(key)
+        if (!ticket || ticket.expires <= Date.now()) return ws.close(1008)
+        sockets.set(ws,ticket.owner)
+        ws.send('{"type":"refresh"}')
+      })
+      return
+    }
     if ((req.query as { role?: string }).role === 'staff') {
       void requireStaff(req).then(() => {
         if (ws.readyState === 1) sockets.set(ws, { role: 'staff', id: req.staff.id, tokenHash: digestToken(req.cookies[staffCookie]!) })

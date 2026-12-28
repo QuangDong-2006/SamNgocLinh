@@ -2,7 +2,9 @@ node_modules/
 .next/
 .runtime/
 .env
-.env.*.local
+.env.*
+!.env.example
+.vercel/
 *.tsbuildinfo
 *.log
 playwright-report/
@@ -10,5 +12,4 @@ test-results/
 uploads/
 backups/
 next-env.d.ts
-backups/
 

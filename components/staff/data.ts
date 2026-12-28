@@ -1,3 +1,4 @@
+import {subscribe} from '@/lib/realtime'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Conversation } from '@/lib/types'
 
@@ -88,26 +89,10 @@ export function useConversations() {
   const resource = useResource<Chat[]>('/staff/chats')
   const { refresh } = resource
   useEffect(() => {
-    let stopped = false
-    let retry: ReturnType<typeof setTimeout> | undefined
-    let socket: WebSocket | undefined
-    function connect() {
-      if (stopped) return
-      const { protocol, hostname, host } = window.location
-      const target = (hostname === 'localhost' || hostname === '127.0.0.1') ? hostname + ':4000' : host
-      socket = new WebSocket((protocol === 'https:' ? 'wss://' : 'ws://') + target + '/ws?role=staff')
-      socket.onopen = () => { if (!stopped) { setConnected(true); void refresh() } }
-      socket.onmessage = () => { if (!stopped) void refresh() }
-      socket.onclose = () => {
-        if (!stopped) { setConnected(false); retry = setTimeout(connect, 6000) }
-      }
-    }
-    connect()
+    const unsubscribe=subscribe('staff',refresh,setConnected)
     window.addEventListener('focus', refresh)
     return () => {
-      stopped = true
-      socket?.close()
-      clearTimeout(retry)
+      unsubscribe()
       window.removeEventListener('focus', refresh)
     }
   }, [refresh])
