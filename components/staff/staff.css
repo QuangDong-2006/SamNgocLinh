@@ -1,0 +1,351 @@
+.snl-staff {
+  --st-green:#103d30;
+  --st-text:#19392f;
+  --st-gray:#627169;
+  --st-gold:#e6ca8f;
+  --st-light:#f7f7f1;
+  --st-line:#e1e6df;
+  --st-red:#a2332b;
+  --st-panel:white;
+  --st-heading:var(--serif,Georgia),serif;
+  color:var(--st-text);
+  background:var(--st-light);
+  font:400 14px/1.5 var(--sans,Arial),sans-serif;
+  min-height:100dvh;
+  letter-spacing:0;
+  text-align:left;
+  isolation:isolate;
+  color-scheme:light;
+}
+.snl-staff *, .snl-staff *::after,.snl-staff *::before {box-sizing:border-box}
+.snl-staff :where(p,h1,h2,h3) {margin:0;padding:0}
+.snl-staff h1,.snl-staff h2,.snl-staff h3 {line-height:1.21;font-weight:500;letter-spacing:-.025em;color:inherit}
+.snl-staff h1,.snl-staff h2 {font-family:var(--st-heading)}
+.snl-staff h1 {font-size:29px}
+.snl-staff h2 {font-size:26px}
+.snl-staff h3 {font:600 16px/1.3 var(--sans,Arial),sans-serif}
+.snl-staff p {font-size:14px;line-height:1.6;color:var(--st-gray)}
+.snl-staff a,.snl-staff button {color:inherit;text-decoration:none}
+.snl-staff button,.snl-staff input,.snl-staff select,.snl-staff textarea {
+  font:inherit;letter-spacing:inherit;margin:0;border:none;text-transform:none;background:none;box-shadow:none;
+}
+.snl-staff button {cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0;transition:background-color .2s,color .2s}
+.snl-staff button:disabled {opacity:.55;cursor:not-allowed}
+.snl-staff svg {flex-shrink:0}
+.snl-staff :is(a,button,input,select,textarea):focus-visible {outline:2px solid #b77a26;outline-offset:3px}
+.snl-staff .st-brand,.snl-staff .st-link {display:inline-flex;align-items:center;gap:8px;width:fit-content}
+.snl-staff .st-brand {font:500 21px/1.2 var(--st-heading);letter-spacing:-.035em;color:#fff;white-space:nowrap}
+.snl-staff .st-brand strong {font-weight:500}
+.snl-staff .st-brand svg {color:var(--st-gold)}
+.snl-staff .st-link {font-size:13px;font-weight:500;color:#345645;gap:5px}
+.snl-staff .st-link:hover,.snl-staff .st-quick:hover {text-decoration:underline;text-underline-offset:3px}
+.snl-staff .st-icon {width:35px;height:35px;flex-shrink:0;display:inline-flex;border-radius:9px}
+.snl-staff .st-icon:hover {background:#123e3010}
+.snl-staff :is(.st-primary,.st-secondary,.st-cream,.st-new) {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 18px;
+  font-size:14px;font-weight:600;line-height:1.4;transition:background .2s;border:1px solid transparent;cursor:pointer;
+}
+.snl-staff .st-primary, .snl-staff .st-new {background:var(--st-green);color:white}
+.snl-staff .st-secondary {background:#fff;border-color:#d8dfd7;color:var(--st-green)}
+.snl-staff .st-cream {background:#f9f6e9;color:var(--st-green)}
+.snl-staff .st-primary:not(:disabled):hover {background:#24604a}
+.snl-staff .st-secondary:not(:disabled):hover {background:#f2f6f1}
+.snl-staff .st-cream:hover {background:#fff7d6}
+.snl-staff .st-primary.st-danger {background:var(--st-red)}
+.snl-staff .st-primary.st-danger:hover {background:#842720}
+.snl-staff .st-delete:hover {color:var(--st-red);background:#fff1ee}
+.snl-staff .st-alert {color:#932d24;padding:12px 15px;display:flex;align-items:flex-start;gap:8px;border-radius:10px;background:#fff0ec;font-size:13px}
+.snl-staff .st-alert svg {margin-top:2px}
+.snl-staff .st-empty,.snl-staff .st-welcome {display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:12px;padding:44px 24px;color:var(--st-gray)}
+.snl-staff > .st-empty {min-height:100dvh}
+.snl-staff .st-welcome h2 {color:var(--st-text)}
+.snl-staff .st-welcome p {max-width:330px}
+.snl-staff .st-avatar {background:#dceae0;display:inline-grid;place-items:center;font-weight:600;border-radius:50%;width:40px;height:40px;color:#1b553c;flex-shrink:0}
+.snl-staff .st-toast {
+  display:flex;align-items:center;gap:10px;background:#0c3026;color:#fff;z-index:12;border-radius:12px;
+  padding:13px 16px;box-shadow:0 8px 30px #18382822;position:fixed;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);pointer-events:none;
+}
+.snl-staff .st-toast>svg {color:var(--st-gold)}
+.snl-staff .st-toast button {margin-left:12px;pointer-events:auto}
+.snl-staff .st-row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.snl-staff .st-spin {animation:st-loading .9s linear infinite}
+@keyframes st-loading {to {transform:rotate(360deg)}}
+
+/* Form controls */
+.snl-staff .st-form {display:flex;flex-direction:column;gap:20px}
+.snl-staff .st-field {display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:#243f34}
+.snl-staff .st-field small,.snl-staff .st-small {font-weight:400;font-size:12px;color:var(--st-gray)}
+.snl-staff .st-control,.snl-staff .st-field>input,.snl-staff .st-field>textarea,.snl-staff select {
+  display:flex;align-items:center;background:white;border:1px solid #d6ddd5;border-radius:10px;padding:11px 12px;
+  color:var(--st-text);gap:9px;font-size:14px;font-weight:400;line-height:1.5;width:100%;min-width:0;
+}
+.snl-staff .st-field>textarea {resize:vertical;line-height:1.65}
+.snl-staff .st-control {padding:0 13px;color:#73817a}
+.snl-staff .st-control input {color:var(--st-text);padding:12px 0;flex:1;min-width:0;width:100%;outline:none}
+.snl-staff .st-control input:focus-visible,.snl-staff .st-field>:is(textarea,input):focus-visible,.snl-staff select:focus-visible {outline:0}
+.snl-staff .st-control .st-icon {margin-right:-6px}
+.snl-staff .st-control:focus-within,.snl-staff .st-field>:is(input,textarea):focus,.snl-staff select:focus {box-shadow:0 0 0 3px #18563b16;border-color:#60947b}
+.snl-staff input::placeholder,.snl-staff textarea::placeholder {color:#829086}
+.snl-staff .st-check {display:flex;align-items:center;gap:10px;cursor:pointer}
+.snl-staff .st-check input {height:18px;width:18px;accent-color:var(--st-green)}
+.snl-staff .st-picture {display:grid;place-items:center;color:var(--st-gray);background:var(--st-light);height:50px;width:56px;border-radius:8px;flex-shrink:0;overflow:hidden}
+.snl-staff .st-picture img {display:block;width:100%;height:100%;object-fit:cover;min-height:0}
+.snl-staff .st-upload {display:flex;gap:10px;align-items:center;margin-bottom:4px;flex-wrap:wrap}
+.snl-staff .st-upload .st-picture {width:78px;height:68px}
+.snl-staff .st-upload .st-secondary {position:relative;font-size:13px;padding:9px 13px}
+.snl-staff .st-file {position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.snl-staff .st-upload .st-secondary:focus-within {outline:2px solid #b77a26}
+.snl-staff .st-sheet {
+  color:var(--st-text);background:white;position:fixed;inset:0 0 0 auto;
+  width:min(510px,100%);height:100dvh;max-width:none;max-height:none;margin:0;
+  padding:0;border:none;box-shadow:-10px 0 60px #102d2515;overscroll-behavior:contain;
+}
+.snl-staff .st-sheet::backdrop {background:#102d255c;backdrop-filter:blur(2px)}
+.snl-staff .st-dialog-content {min-height:100%;padding:0 28px 26px}
+.snl-staff .st-dialog-content>header {display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;padding:23px 0 18px;position:sticky;top:0;border-bottom:1px solid var(--st-line);margin-bottom:22px;z-index:1}
+.snl-staff .st-actions {display:flex;align-items:center;justify-content:flex-end;gap:12px;padding-top:15px;border-top:1px solid var(--st-line)}
+
+/* Login */
+.snl-staff .st-login {display:grid;grid-template-columns:46% 1fr;min-height:100dvh;background:#fafaf6}
+.snl-staff .st-landscape {position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(80px,17vh,200px);padding:clamp(30px,5vw,86px);color:#fffcf3;background:radial-gradient(100% 70% at 98% 15%,#2a5842,transparent),#0c3329}
+.snl-staff .st-landscape .st-brand {font-size:26px}
+.snl-staff .st-landscape .st-eyebrow {display:block;font-size:11px;letter-spacing:.18em;font-weight:600;text-transform:uppercase;color:var(--st-gold);margin-bottom:25px}
+.snl-staff .st-landscape h1 {position:relative;z-index:1;font-size:clamp(48px,5.1vw,94px);line-height:1.12;letter-spacing:-.04em}
+.snl-staff .st-landscape em {color:var(--st-gold);font-weight:400}
+.snl-staff .st-mountains {position:absolute;bottom:0;right:0;width:100%;height:38%;color:#d3be86;pointer-events:none}
+.snl-staff .st-login-side {position:relative;padding:100px 40px;display:flex;align-items:center;justify-content:center}
+.snl-staff .st-login-side>.st-link {position:absolute;top:40px;left:8%}
+.snl-staff .st-login-side .st-form {width:min(100%,390px);gap:24px}
+.snl-staff .st-login-side h2 {font-size:40px;letter-spacing:-.04em;margin:0 0 8px}
+.snl-staff .st-lock {width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:#e6ede3;color:#24543f}
+.snl-staff .st-login-side .st-primary {padding:15px;font-size:15px}
+
+/* Navigation and page shell */
+.snl-staff .st-work {min-height:100dvh;display:grid;grid-template-columns:242px minmax(0,1fr)}
+.snl-staff .st-sidebar {height:100dvh;position:sticky;top:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;scrollbar-width:thin;background:#0e362b;color:#f6f9f6;padding:24px 16px 18px}
+.snl-staff .st-sidebar-head {display:flex;align-items:center;justify-content:space-between;padding:0 7px;margin-bottom:8px}
+.snl-staff .st-sidebar nav {display:grid;gap:21px}
+.snl-staff .st-sidebar nav h2 {font:600 10px/1.4 var(--sans,Arial),sans-serif;letter-spacing:.15em;color:#a4bbad;text-transform:uppercase;margin:0 0 8px 13px}
+.snl-staff .st-sidebar nav a {display:flex;align-items:center;gap:12px;color:#e4ebe1;margin-top:2px;border-radius:9px;min-height:42px;padding:9px 13px;transition:background .2s}
+.snl-staff .st-sidebar nav a:hover {background:#ffffff0d}
+.snl-staff .st-sidebar nav a[aria-current] {background:#ffffff19;color:#f6e4b6;font-weight:600}
+.snl-staff .st-sidebar nav a>:nth-child(2) {margin-left:auto}
+.snl-staff .st-count {font-size:11px;line-height:1.1;display:inline-grid;place-items:center;min-width:21px;padding:4px 6px;background:var(--st-gold);color:#2d361d;border-radius:40px}
+.snl-staff .st-side-bottom {margin-top:auto;padding-top:16px}
+.snl-staff .st-side-bottom>.st-link {margin:0 0 18px 7px;color:#d2e1d5}
+.snl-staff .st-account {display:flex;align-items:center;gap:9px;padding:17px 0 0 5px;border-top:1px solid #ffffff21}
+.snl-staff .st-account .st-avatar {width:35px;height:35px;font-size:13px;background:#e0e5cf}
+.snl-staff .st-account>div {min-width:0;font-size:13px;flex:1}
+.snl-staff .st-account strong {color:white;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snl-staff .st-account>div span {font-size:12px;color:#b7c9bd}
+.snl-staff .st-sidebar .st-icon:hover {background:#ffffff17}
+.snl-staff .st-content {min-width:0;--st-head:80px}
+.snl-staff .st-top {display:flex;align-items:center;gap:10px;justify-content:space-between;padding:0 clamp(22px,3vw,52px);background:#fff;border-bottom:1px solid var(--st-line);height:var(--st-head)}
+.snl-staff .st-top-tools {display:flex;align-items:center;gap:22px;margin-left:auto}
+.snl-staff .st-realtime {font-size:12px;color:var(--st-gray);display:inline-flex;align-items:center;gap:8px}
+.snl-staff .st-realtime i {width:7px;height:7px;border-radius:50%;background:#c18d44;box-shadow:0 0 0 3px #c18d441f}
+.snl-staff .st-connected i {background:#1d9258;box-shadow:0 0 0 3px #1d92581f}
+.snl-staff .st-duty {font-size:13px;padding:9px 12px;min-width:128px;background:#f6f7f4;border-radius:40px}
+.snl-staff .st-duty b {font-weight:500}
+.snl-staff .st-duty>span {background:#97a59b;border-radius:22px;padding:3px;width:32px;display:block;transition:background .15s}
+.snl-staff .st-duty>span:before {content:"";display:block;height:13px;width:13px;border-radius:50%;background:#fff;transition:transform .15s}
+.snl-staff .st-duty[aria-checked=true] {background:#e7f2e9}
+.snl-staff .st-duty[aria-checked=true]>span {background:#237249}
+.snl-staff .st-duty[aria-checked=true]>span:before {transform:translateX(13px)}
+.snl-staff .st-mobile,.snl-staff .st-overlay,.snl-staff .st-back {display:none}
+.snl-staff .st-main {padding:clamp(22px,3vw,52px);margin:0 auto;max-width:1520px;min-width:0}
+
+/* Overview */
+.snl-staff .st-banner {border-radius:18px;position:relative;overflow:hidden;background:linear-gradient(106deg,#103d30,#276044);color:white;padding:clamp(22px,2.5vw,40px)}
+.snl-staff .st-banner>div {position:relative}
+.snl-staff .st-banner h2 {font-size:clamp(29px,2.5vw,42px);overflow-wrap:anywhere}
+.snl-staff .st-banner p {margin:6px 0 22px;color:#daeadd}
+.snl-staff .st-banner .st-mountains {width:50%;height:100%;opacity:.85;mask-image:linear-gradient(to right,transparent,black 35%)}
+.snl-staff .st-banner .st-cream {font-size:13px;padding:10px 14px}
+.snl-staff .st-section-head {margin:30px 0 16px}
+.snl-staff .st-metrics {display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.snl-staff .st-metrics article,.snl-staff .st-card,.snl-staff .st-table-card,.snl-staff .st-desk {background:var(--st-panel);border:1px solid var(--st-line);border-radius:15px}
+.snl-staff .st-metrics article {padding:18px 20px}
+.snl-staff .st-metrics article span {display:flex;align-items:center;color:#58705f;gap:9px;font-size:13px}
+.snl-staff .st-metrics article strong {display:block;font-size:30px;line-height:1.2;margin-top:12px;letter-spacing:-.04em;font-weight:600;overflow-wrap:anywhere}
+.snl-staff .st-dashboard-bottom {display:grid;grid-template-columns:1.4fr 1fr;gap:18px;margin-top:22px}
+.snl-staff .st-card {padding:24px}
+.snl-staff .st-bar {margin-top:16px}
+.snl-staff .st-bar .st-row {font-size:13px}
+.snl-staff .st-bar b {font-weight:600;white-space:nowrap}
+.snl-staff .st-bar>span {display:block;height:6px;border-radius:6px;background:#ecf0e9;margin-top:6px}
+.snl-staff .st-bar i {display:block;height:100%;border-radius:6px;background:#477b58}
+.snl-staff .st-bar:nth-child(2)>span i {background:#b78a3e}
+.snl-staff .st-quick {font-size:13px;padding:12px 0;color:#43604e;border-bottom:1px solid var(--st-line)}
+.snl-staff .st-quick:first-of-type {margin-top:8px}
+.snl-staff .st-quick:last-child {border:0;padding-bottom:0}
+
+/* Content lists */
+.snl-staff .st-catalog-top {margin-bottom:22px}
+.snl-staff .st-catalog-top h2 {display:flex;align-items:center;gap:10px;font-size:30px}
+.snl-staff .st-catalog-top p {margin-top:5px}
+.snl-staff .st-catalog-top>.st-primary {flex-shrink:0}
+.snl-staff .st-tally {font:600 13px/1.2 var(--sans,Arial),sans-serif;letter-spacing:0;background:#e5ece3;border-radius:28px;padding:5px 9px}
+.snl-staff .st-table-card {overflow:hidden}
+.snl-staff .st-search {padding:18px 22px}
+.snl-staff .st-search .st-control {max-width:360px}
+.snl-staff .st-search input,.snl-staff .st-desk input {padding:9px 0;font-size:13px}
+.snl-staff .st-table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px;color:var(--st-gray)}
+.snl-staff .st-table th,.snl-staff .st-table td {text-align:left;overflow-wrap:anywhere;padding:16px 16px 16px 22px;border-top:1px solid var(--st-line)}
+.snl-staff .st-table th {background:#f8f9f6;padding-block:12px;font-size:12px;font-weight:600}
+.snl-staff .st-table th:last-child,.snl-staff .st-table td:last-child {text-align:right;padding-right:22px;width:120px}
+.snl-staff .st-table th:nth-child(2):not(:last-child) {width:22%}
+.snl-staff .st-table th:nth-child(3):not(:last-child) {width:145px}
+.snl-staff .st-table tr:hover {background:#fbfcfa}
+.snl-staff .st-record {display:flex;align-items:center;gap:13px}
+.snl-staff .st-record>div {min-width:0;overflow-wrap:anywhere}
+.snl-staff .st-record strong {font-size:14px;font-weight:600;color:var(--st-text)}
+.snl-staff .st-record small {margin-left:8px;color:#806031;font-weight:500;white-space:nowrap}
+.snl-staff .st-record>div span {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12px}
+.snl-staff .st-record-actions {display:flex;align-items:center;justify-content:flex-end;gap:2px}
+.snl-staff .st-tag {display:inline-flex;align-items:center;padding:5px 10px;width:fit-content;white-space:nowrap;border-radius:40px;background:#f0f1ef;color:#535f54;font-size:11px;font-weight:600;line-height:1.3}
+.snl-staff .st-tag.st-ACTIVE {background:#e5f3e6;color:#266140}
+.snl-staff .st-tag.st-WAITING,.snl-staff .st-tag.st-MEDIUM {background:#faf1d8;color:#7a5406}
+.snl-staff .st-tag.st-BOT {background:#edf2ff;color:#3e5784}
+.snl-staff .st-tag.st-HIGH {background:#fcebe3;color:#a0471e}
+.snl-staff .st-settings {max-width:710px;margin:0 auto;padding:clamp(22px,3vw,36px)}
+.snl-staff .st-settings .st-form {margin-top:20px}
+.snl-staff .st-settings .st-primary {align-self:flex-start}
+
+/* Conversation desk */
+.snl-staff .st-main-chat {height:calc(100dvh - var(--st-head));min-height:510px;padding:clamp(14px,2.2vw,34px)}
+.snl-staff .st-desk {height:100%;overflow:hidden;display:grid;grid-template-columns:clamp(280px,26vw,390px) minmax(0,1fr)}
+.snl-staff .st-list {border-right:1px solid var(--st-line);display:flex;flex-direction:column;min-height:0;min-width:0}
+.snl-staff .st-desk-tools {padding:16px;display:grid;gap:9px;border-bottom:1px solid var(--st-line)}
+.snl-staff .st-select {position:relative}
+.snl-staff .st-select svg {position:absolute;top:50%;right:10px;transform:translateY(-50%);pointer-events:none}
+.snl-staff .st-select select {appearance:none;font-weight:600;border:none;background:#f4f6f1;font-size:13px;cursor:pointer;padding:9px 32px 9px 13px}
+.snl-staff .st-list-scroll {overflow:auto;scrollbar-width:thin}
+.snl-staff .st-thread {display:flex;flex-direction:column;align-items:stretch;width:100%;text-align:left;padding:18px;gap:6px;font-size:13px;border-bottom:1px solid var(--st-line)}
+.snl-staff .st-thread:hover {background:#f8f9f7}
+.snl-staff .st-thread[aria-current] {background:#eef5ed;box-shadow:inset 3px 0 #32704b}
+.snl-staff .st-thread:focus-visible {outline-offset:-4px}
+.snl-staff .st-thread>span:nth-child(2),.snl-staff .st-thread strong,.snl-staff .st-chat-head strong {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.snl-staff .st-thread>span:nth-child(2) {color:var(--st-gray);font-size:12px}
+.snl-staff .st-thread time {font-size:10px;color:var(--st-gray);flex-shrink:0}
+.snl-staff .st-conversation {min-height:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.snl-staff .st-chat-head {padding:16px 22px;display:flex;align-items:center;gap:12px}
+.snl-staff .st-chat-head>div {min-width:0;flex:1}
+.snl-staff .st-chat-head strong {display:block;color:var(--st-text);font-size:15px;font-weight:600}
+.snl-staff .st-chat-head>div span {color:var(--st-gray);font-size:12px}
+.snl-staff .st-chat-head .st-secondary {font-size:12px;min-height:36px;padding:7px 11px}
+.snl-staff .st-chat-meta {display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;padding:12px 22px;background:#fbfcf9;border-block:1px solid var(--st-line);max-height:25%;overflow:auto}
+.snl-staff .st-chat-meta button {margin-left:auto}
+.snl-staff .st-chat-meta p {width:100%;font-size:12px;overflow-wrap:anywhere;white-space:pre-wrap}
+.snl-staff .st-chat-meta b {font-weight:600;margin-right:4px}
+.snl-staff .st-chat-meta p b {color:var(--st-text)}
+.snl-staff .st-history {overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;overscroll-behavior:contain;flex:1;padding:5px 22px 20px}
+.snl-staff .st-time {font-size:11px;text-align:center;color:var(--st-gray);padding:10px 0;overflow-wrap:anywhere}
+.snl-staff .st-bubble {max-width:82%;width:fit-content;margin-top:14px}
+.snl-staff .st-bubble span {display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:5px;color:var(--st-gray)}
+.snl-staff .st-bubble p {background:#f0f3ee;color:var(--st-text);padding:11px 14px;border-radius:4px 15px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.snl-staff .st-mine {margin-left:auto}
+.snl-staff .st-mine span {justify-content:flex-end}
+.snl-staff .st-mine p {background:var(--st-green);color:#fff;border-radius:15px 4px 15px 15px}
+.snl-staff .st-new {align-self:center;font-size:12px;margin-bottom:5px;padding:6px 11px}
+.snl-staff .st-chat-foot {padding:16px 22px;border-top:1px solid var(--st-line);max-height:33%;overflow:auto}
+.snl-staff .st-chat-foot span {display:flex;align-items:center;gap:7px;color:var(--st-gray);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.snl-staff .st-chat-foot .st-primary {flex-shrink:0;font-size:13px}
+.snl-staff .st-chat-foot form {display:flex;align-items:center;gap:12px}
+.snl-staff .st-chat-foot textarea {flex:1;min-width:0;padding:11px 13px;border:1px solid #d6ddd5;border-radius:10px;background:#fafbf9;font-size:14px;resize:none}
+
+@media(min-width:961px) and (max-height:770px) {
+  .snl-staff .st-sidebar {padding-block:16px 12px}
+  .snl-staff .st-sidebar nav {gap:12px}
+  .snl-staff .st-sidebar nav a {min-height:37px;padding-block:7px;font-size:13px}
+  .snl-staff .st-side-bottom {padding-top:6px}
+  .snl-staff .st-side-bottom>.st-link {margin-bottom:10px}
+  .snl-staff .st-account {padding-top:10px}
+}
+@media(max-width:1100px) {
+  .snl-staff .st-metrics article {padding:15px}
+  .snl-staff .st-metrics article span {font-size:12px}
+  .snl-staff .st-dashboard-bottom {grid-template-columns:1fr 1fr}
+  .snl-staff .st-table :is(td,th) {padding:13px}
+  .snl-staff .st-table th:nth-child(3):not(:last-child) {width:115px}
+}
+@media(max-width:960px) {
+  .snl-staff .st-work {display:block}
+  .snl-staff .st-mobile {display:inline-flex}
+  .snl-staff .st-overlay {display:block;position:fixed;inset:0;background:#102d254d;backdrop-filter:blur(2px);z-index:8}
+  .snl-staff .st-sidebar {display:none}
+  .snl-staff .st-sidebar.st-open {display:flex;position:fixed;left:0;top:0;z-index:9;width:min(290px,95vw)}
+  .snl-staff .st-content {--st-head:68px}
+  .snl-staff .st-top {padding:0 18px}
+  .snl-staff .st-top h1 {font-size:25px}
+  .snl-staff .st-top-tools {gap:14px}
+  .snl-staff .st-main {padding:20px}
+  .snl-staff .st-desk {grid-template-columns:270px minmax(0,1fr)}
+  .snl-staff .st-chat-head,.snl-staff .st-chat-foot,.snl-staff .st-chat-meta {padding:12px 15px}
+  .snl-staff .st-chat-foot span {font-size:12px}
+  .snl-staff .st-chat-foot .st-primary {padding:9px 12px}
+}
+@media(max-width:760px) {
+  .snl-staff .st-login {display:flex;flex-direction:column}
+  .snl-staff .st-landscape {padding:26px;gap:0;min-height:126px}
+  .snl-staff .st-landscape>div {display:none}
+  .snl-staff .st-landscape .st-brand {z-index:1}
+  .snl-staff .st-landscape .st-mountains {width:55%;height:98%;opacity:.7;mask-image:linear-gradient(to right,transparent,black 70%)}
+  .snl-staff .st-login-side {padding:74px 24px 44px}
+  .snl-staff .st-login-side .st-form {gap:20px}
+  .snl-staff .st-login-side h2 {font-size:36px}
+  .snl-staff .st-login-side>.st-link {top:23px;left:24px}
+  .snl-staff .st-main {padding:16px}
+  .snl-staff .st-top-tools .st-realtime {display:none}
+  .snl-staff .st-metrics {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .snl-staff .st-dashboard-bottom {grid-template-columns:1fr;gap:14px}
+  .snl-staff .st-banner .st-mountains {opacity:.45;top:auto;height:76%}
+  .snl-staff .st-banner p {max-width:80%}
+  .snl-staff .st-card {padding:19px}
+  .snl-staff .st-dialog-content {padding:0 19px 24px}
+  .snl-staff .st-catalog-top {flex-direction:column;align-items:flex-start;gap:14px;margin:6px 3px 16px}
+  .snl-staff .st-search {padding:14px}
+  .snl-staff .st-search .st-control {max-width:none}
+  .snl-staff .st-table,.snl-staff .st-table tbody {display:block}
+  .snl-staff .st-table thead {display:none}
+  .snl-staff .st-table tr {display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid var(--st-line);padding:15px;gap:8px}
+  .snl-staff .st-table td,.snl-staff .st-table td:last-child {border:0;padding:0;width:auto;font-size:12px}
+  .snl-staff .st-table td:first-child {width:100%}
+  .snl-staff .st-table td:last-child {margin-left:auto}
+  .snl-staff .st-main-chat {padding:0;min-height:410px}
+  .snl-staff .st-desk {border:none;border-radius:0;display:flex}
+  .snl-staff .st-list {width:100%;border:none}
+  .snl-staff .st-list-scroll {height:100%}
+  .snl-staff .st-thread time {font-size:11px}
+  .snl-staff .st-thread[aria-current] {background:#fff;box-shadow:none}
+  .snl-staff .st-desk-tools {display:flex;align-items:center;gap:10px;padding:12px}
+  .snl-staff .st-desk-tools .st-select {width:42%;flex-shrink:0}
+  .snl-staff .st-select select {font-size:12px;padding-inline:8px 22px;min-height:40px}
+  .snl-staff .st-select svg {right:6px}
+  .snl-staff .st-desk .st-welcome,.snl-staff .st-desk .st-conversation,.snl-staff .st-thread-open .st-list {display:none}
+  .snl-staff .st-thread-open .st-conversation {display:flex;flex:1}
+  .snl-staff .st-back {display:inline-flex}
+  .snl-staff .st-chat-head {gap:8px;padding-left:7px}
+  .snl-staff .st-chat-head .st-avatar {width:33px;height:33px;font-size:12px}
+  .snl-staff .st-chat-head strong {font-size:14px}
+  .snl-staff .st-chat-head>div span {font-size:11px}
+  .snl-staff .st-chat-head .st-secondary {gap:5px;padding:6px 9px}
+  .snl-staff .st-history {padding-inline:14px}
+  .snl-staff .st-bubble {max-width:90%}
+  .snl-staff .st-chat-foot {padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-width:520px) {
+  .snl-staff .st-top {padding:0 9px;gap:5px}
+  .snl-staff .st-top h1 {font-size:22px}
+  .snl-staff .st-top-tools {gap:2px}
+  .snl-staff .st-duty {min-width:104px;gap:5px;font-size:11px;padding:8px 6px}
+  .snl-staff .st-metrics article {padding:13px}
+  .snl-staff .st-metrics article span {gap:6px}
+  .snl-staff .st-section-head {margin:24px 0 12px}
+  .snl-staff .st-section-head h2 {font-size:22px}
+  .snl-staff .st-section-head .st-link {font-size:12px}
+  .snl-staff .st-field>:is(input,textarea),.snl-staff .st-control input,.snl-staff .st-chat-foot textarea {font-size:16px}
+  .snl-staff .st-desk-tools .st-control input {font-size:13px}
+  .snl-staff .st-desk-tools .st-control {padding-inline:8px}
+  .snl-staff .st-toast {top:10px;max-width:calc(100vw - 28px)}
+}

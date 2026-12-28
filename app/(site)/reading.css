@@ -1,0 +1,37 @@
+.innerPage{padding-block:clamp(45px,5.7vw,90px) clamp(75px,8vw,125px);min-height:68svh}
+.introHead{max-width:900px;margin-bottom:48px}.introHead p{max-width:660px}
+.filters,.assist,.contacts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.filters{margin-bottom:28px}
+.filters a{font-size:14px;border-radius:40px;border:1px solid #16382f43;padding:10px 22px}
+.filters a[aria-current=true],.filters a:hover{background:var(--ink);color:white}
+.assist{padding:30px 40px;margin-top:66px;background:#eeefe3;border-radius:14px;justify-content:space-between;font:600 clamp(28px,2.2vw,38px)/1.1 var(--serif)}
+.bread{display:inline-block;margin-bottom:34px;font-size:14px;color:#466452}
+.productInfo,.scienceText{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.productInfo>img,.scienceText img,.articleBody>img{width:100%;border-radius:12px;object-fit:cover}
+.productInfo>img{aspect-ratio:1.12}
+.productTitle{font-size:clamp(42px,4.4vw,74px)}
+.productInfo strong{font-weight:500;color:#83541b;font-size:20px}
+.productInfo small{color:#6d756e;display:block;margin-top:10px}
+.actionRow{gap:24px;flex-wrap:wrap;margin-top:32px}
+.actionRow .shareIt{margin-top:0}
+.articleBody,.pageCopy{max-width:770px;margin-inline:auto}
+.articleBody .lede{font-size:19px;color:#587154}
+.articleBody img{aspect-ratio:1.8;margin:36px 0}
+.articleBody p{white-space:pre-line;font-size:17px}
+.sourceNote{display:flex;align-items:center;gap:6px;font-size:14px;color:#7c541a;margin:12px 0;width:fit-content}
+.sourceNote:hover,.contacts a:hover,.bread:hover{text-decoration:underline}
+.sourceNote svg{flex:none}
+.scienceText{align-items:start;grid-template-columns:.92fr 1.15fr}
+.scienceText>div{position:sticky;top:calc(var(--nav-h) + 28px)}
+.scienceText>div p{font-size:14px;color:#596353;margin-top:18px}
+.scienceText small{font-weight:500;color:#8c5d1b;font-size:13px}
+.scienceText h2{font-size:clamp(32px,3vw,46px);line-height:1.12;margin:10px 0 17px;font-weight:600}
+.scienceText section>div:not(.actionRow){padding-bottom:28px;margin-bottom:30px;border-bottom:1px solid #1a36222b}
+.contacts{font-weight:500;gap:24px}
+@media(max-width:800px){
+.productInfo,.scienceText{grid-template-columns:1fr;gap:32px}.scienceText>div{position:static}.introHead{margin-bottom:28px}
+.assist{padding:28px;gap:20px}.articleBody p,.articleBody .lede{font-size:16px}
+.articleBody>img{margin:22px 0}.bread{margin-bottom:20px}
+.filters{gap:8px}.filters a{font-size:13px;padding:10px 15px}
+.actionRow{gap:18px}.sourceNote{overflow-wrap:anywhere}
+}

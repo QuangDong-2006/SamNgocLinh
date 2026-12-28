@@ -1,0 +1,13 @@
+@import "tailwindcss" source(none);
+@source "./";
+@source "../components";
+:root {--sans:'Be Vietnam Pro',Arial,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--ink:#133b2d;--gold:#efd091;--paper:#faf8f1;--nav-h:80px}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+*,*:after,*:before{box-sizing:border-box}
+button,a,input,select,textarea{font:inherit}
+button:enabled,a{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #bb934d;outline-offset:4px}
+html{scroll-padding-top:var(--nav-h)}
+@media(max-width:768px){:root{--nav-h:68px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0.01ms!important;transition-duration:0.01ms!important;animation-iteration-count:1!important}}
