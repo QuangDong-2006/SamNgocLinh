@@ -12,6 +12,7 @@
 .productTitle{font-size:clamp(42px,4.4vw,74px)}
 .productInfo strong{font-weight:500;color:#83541b;font-size:20px}
 .productInfo small{color:#6d756e;display:block;margin-top:10px}
+.productDetails{padding:18px 20px;background:#eef0e4;border-left:3px solid #b68a42}
 .actionRow{gap:24px;flex-wrap:wrap;margin-top:32px}
 .actionRow .shareIt{margin-top:0}
 .articleBody,.pageCopy{max-width:770px;margin-inline:auto}

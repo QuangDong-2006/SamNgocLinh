@@ -21,11 +21,11 @@ export const ingredients = [
   { name: 'Giá trị dinh dưỡng', group: 'Cách nhìn an toàn', body: 'Sản phẩm từ sâm có thể khác nhau theo bộ phận, tuổi cây, độ ẩm và cách chế biến. Website không tự công bố bảng dinh dưỡng khi chưa có phiếu kiểm nghiệm.', level: 'Cần kiểm nghiệm theo lô', source: botany },
 ]
 export const sampleProducts = [
-  ['Trà lá sâm Ngọc Linh','tra-la-sam','Trà mẫu từ lá sâm, dùng để giới thiệu nhóm sản phẩm tiện dụng.','/images/fresh.webp','Trà và đồ uống'],
-  ['Sâm Ngọc Linh ngâm mật ong','sam-mat-ong','Mẫu kết hợp lát sâm và mật ong. Thành phần, tỷ lệ và cảnh báo cần được duyệt trước khi mở bán.','/images/hero.webp','Sản phẩm chế biến'],
-  ['Cao sâm Ngọc Linh','cao-sam','Mẫu sản phẩm cô đặc từ nguyên liệu sâm, cần công bố quy cách và phiếu kiểm nghiệm riêng.','/images/root.webp','Sản phẩm chế biến'],
-  ['Hộp quà sâm Ngọc Linh','hop-qua-sam','Mẫu hộp quà gồm sản phẩm nguyên liệu và tài liệu truy xuất nguồn gốc.','/images/dried.webp','Quà tặng'],
-].map(([name,slug,description,image,category])=>({name,slug,description,image,category}))
+  { name: 'Trà lá sâm Ngọc Linh', slug: 'tra-la-sam', price: 390000, description: 'Trà mẫu từ lá sâm, vị dịu và dễ pha trong sinh hoạt hằng ngày. Quy cách mẫu 20 túi lọc, chưa phải sản phẩm mở bán.', image: '/images/fresh.webp', category: 'Trà và đồ uống', details: 'Thành phần mẫu: lá sâm Ngọc Linh sấy nhẹ. Bảo quản kín, tránh ẩm và ánh nắng. Giá chỉ dùng để minh họa giao diện.' },
+  { name: 'Sâm Ngọc Linh ngâm mật ong', slug: 'sam-mat-ong', price: 1250000, description: 'Mẫu kết hợp lát sâm và mật ong, được trình bày như một sản phẩm quà tặng tiện dụng. Tỷ lệ phối trộn cần được kiểm nghiệm trước khi mở bán.', image: '/images/hero.webp', category: 'Sản phẩm chế biến', details: 'Quy cách mẫu 250 ml. Không dùng thông tin này để suy ra công dụng điều trị. Người dùng cần đọc thành phần và cảnh báo trên nhãn thật.' },
+  { name: 'Cao sâm Ngọc Linh', slug: 'cao-sam', price: 890000, description: 'Mẫu sản phẩm cô đặc từ nguyên liệu sâm, dùng để minh họa nhóm cao dược liệu. Chưa công bố hàm lượng hay quy cách thương mại.', image: '/images/root.webp', category: 'Sản phẩm chế biến', details: 'Quy cách mẫu 30 g. Chỉ được phát hành sau khi có hồ sơ công bố, phiếu kiểm nghiệm và hướng dẫn bảo quản được duyệt.' },
+  { name: 'Hộp quà sâm Ngọc Linh', slug: 'hop-qua-sam', price: 1690000, description: 'Mẫu hộp quà gồm sản phẩm nguyên liệu, thiệp giới thiệu rừng Ngọc Linh và tài liệu truy xuất nguồn gốc.', image: '/images/dried.webp', category: 'Quà tặng', details: 'Bộ mẫu gồm sâm khô thái lát, trà lá và thẻ nguồn gốc. Thành phần cuối cùng sẽ thay đổi theo từng lô sản phẩm thật.' },
+]
 
 export const parts = [
   {

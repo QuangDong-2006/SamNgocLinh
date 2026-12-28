@@ -6,7 +6,7 @@ import {sampleProducts} from '@/prisma/content'
 export const metadata={title:'Sản phẩm',description:'Tham khảo các dạng sâm Ngọc Linh tươi và khô, hỏi về nguồn gốc và kết nối tư vấn.'}
 export default async function Page({searchParams}:{searchParams:Promise<{nhom?:string}>}){
   const {products,categories}=await site()
-  const samples=sampleProducts.map((p,i)=>({id:'sample-'+i,name:p.name,slug:p.slug,description:p.description,price:null,image:p.image,categoryId:'sample',published:true,demo:true}))
+  const samples=sampleProducts.map((p,i)=>({id:'sample-'+i,name:p.name,slug:p.slug,description:p.description,price:p.price,image:p.image,categoryId:'sample',published:true,demo:true}))
   const {nhom}=await searchParams
   const group=categories.find(c=>c.id===nhom)
   return <main className="contained innerPage">
